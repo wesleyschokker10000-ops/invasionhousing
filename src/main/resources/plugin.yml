@@ -1,0 +1,30 @@
+name: InvasionHousing
+version: '${project.version}'
+main: nl.invasion.housing.InvasionHousing
+api-version: '1.21'
+author: Invasion
+description: Huurkamers met kluis, upgrades en zelf in te richten meubels (schematics).
+depend: [Vault, WorldEdit]
+softdepend: [WorldGuard, FancyNpcs, FastAsyncWorldEdit]
+
+commands:
+  kamer:
+    description: Beheer je huurkamer
+    aliases: [room, hotel, huis]
+    usage: /kamer
+  invasionhousing:
+    description: Admin commando's voor InvasionHousing
+    aliases: [ih]
+    permission: invasionhousing.admin
+    usage: /ih help
+
+permissions:
+  invasionhousing.use:
+    default: true
+  invasionhousing.admin:
+    default: op
+    children:
+      invasionhousing.bypass: true
+  invasionhousing.bypass:
+    description: Mag alle kamers openen en bewerken / bouwen in kamers
+    default: op

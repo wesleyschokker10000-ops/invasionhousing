@@ -1,0 +1,32 @@
+# ============================================================
+#  Meubel-catalogus. Beheer dit in-game met /ih category ... en /ih furniture ...
+#  Schematics staan in plugins/InvasionHousing/schematics/<bestand>
+#
+#  Een meubel maken:
+#    1. Bouw het meubel, selecteer het met WorldEdit
+#    2. Ga op het blok staan waar het "ankerpunt" moet zijn (meestal midden-onder)
+#       en doe //copy
+#    3. /ih furniture create <id> <categorie> <prijs> [tier]
+# ============================================================
+
+categories:
+  bed: { display: "<aqua>Bed", icon: RED_BED }
+  lamp: { display: "<yellow>Lamp", icon: LANTERN }
+  meubel: { display: "<gold>Meubel", icon: OAK_STAIRS }
+  decoratie: { display: "<light_purple>Decoratie", icon: FLOWER_POT }
+  keuken: { display: "<green>Keuken", icon: SMOKER }
+  kleed: { display: "<red>Kleed", icon: RED_CARPET }
+
+# Voorbeeld:
+# furniture:
+#   bed_basic:
+#     category: bed
+#     display: "<white>Simpel bed"
+#     schematic: bed_basic.schem
+#     price: 0          # 0 = gratis (direct unlocked)
+#     tier: 1
+#     icon: WHITE_BED
+#     permission: ""    # optioneel, bv. invasionhousing.furniture.vip
+#     buyable: true     # false = alleen via /ih player unlock of permission
+#     lore: ["<gray>Een simpel bed."]
+furniture: {}

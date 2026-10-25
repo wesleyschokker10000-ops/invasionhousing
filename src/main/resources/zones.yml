@@ -1,0 +1,91 @@
+# ============================================================
+#  Zones van InvasionHousing
+#  Elke kamer hoort bij een zone (/ih room setzone <kamer|prefix*> <zone>).
+#  Kamers zonder zone vallen in 'default-zone'. Beheer in-game met /ih zone.
+#
+#  Eigenschappen:
+#   display / icon / lore    - naam, icoon en uitleg in de receptie
+#   permission               - nodig om hier te huren ("" = iedereen)
+#   price-multiplier         - huurprijs = kamerprijs x dit getal
+#   min-floor-area           - kamers moeten minstens zo groot zijn (breedte x diepte, muren inbegrepen); 0 = geen eis
+#   max-floor-area           - kamers mogen maximaal zo groot zijn; 0 = geen eis
+#   bonus-slots              - extra (of minder, negatief) inrichtings-slots bovenop de upgrade
+#   bonus-storage-rows       - extra kluisrijen per pagina (max 5 in totaal)
+#   bonus-storage-pages      - extra kluispagina's
+#   max-members              - max leden per kamer (-1 = members.max uit config.yml)
+#   max-furniture-tier       - hoogste meubel-tier dat hier mag (0 = alles)
+#   categories               - toegestane meubelcategorieën ([] = alles)
+#   door-anti-break          - true = deur altijd onbreekbaar, false = zombies kunnen hem altijd slopen,
+#                              upgrade = de deur-upgrade van de huurder beslist
+#   door-extra-seconds       - extra seconden dat de deur open blijft
+#   room-npc                 - persoonlijke conciërge in de kamer
+#   refund-percent           - % van de resterende huur terug bij opgeven
+#   light-level              - gratis minimale verlichting (0-15)
+# ============================================================
+
+default-zone: centrum
+
+zones:
+  buitenwijk:
+    display: "<gray>Buitenwijk"
+    icon: COBBLESTONE
+    lore:
+      - "<dark_gray>Goedkoop wonen aan de rand van de stad."
+      - "<dark_gray>Pas op voor de zombies..."
+    permission: ""
+    price-multiplier: 0.6
+    min-floor-area: 0
+    max-floor-area: 64
+    bonus-slots: -1
+    bonus-storage-rows: 0
+    bonus-storage-pages: 0
+    max-members: 2
+    max-furniture-tier: 1
+    categories: []
+    door-anti-break: false
+    door-extra-seconds: 0
+    room-npc: false
+    refund-percent: 50
+    light-level: 0
+
+  centrum:
+    display: "<yellow>Centrum"
+    icon: BRICKS
+    lore:
+      - "<dark_gray>Midden in de stad, alles dichtbij."
+    permission: ""
+    price-multiplier: 1.0
+    min-floor-area: 0
+    max-floor-area: 0
+    bonus-slots: 0
+    bonus-storage-rows: 0
+    bonus-storage-pages: 0
+    max-members: -1
+    max-furniture-tier: 0
+    categories: []
+    door-anti-break: upgrade
+    door-extra-seconds: 0
+    room-npc: true
+    refund-percent: 100
+    light-level: 0
+
+  penthouse:
+    display: "<gold><bold>Penthouse"
+    icon: GOLD_BLOCK
+    lore:
+      - "<dark_gray>Luxe suites bovenin, alleen voor VIP's."
+    permission: "invasionhousing.zone.penthouse"
+    price-multiplier: 2.5
+    min-floor-area: 60
+    max-floor-area: 0
+    bonus-slots: 4
+    bonus-storage-rows: 1
+    bonus-storage-pages: 1
+    max-members: 10
+    max-furniture-tier: 0
+    categories: []
+    door-anti-break: true
+    door-extra-seconds: 3
+    room-npc: true
+    refund-percent: 100
+    light-level: 10

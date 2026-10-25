@@ -1,0 +1,12 @@
+target/
+*.iml
+.idea/
+.vscode/
+__pycache__/
+
+# local only: bot tests and the test server (contains the RCON password)
+testing/
+testserver/
+
+# local archives
+*.zip

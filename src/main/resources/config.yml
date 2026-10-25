@@ -1,0 +1,172 @@
+# ============================================================
+#  InvasionHousing - configuratie
+#  Alles hier kan ook in-game aangepast worden met:
+#    /ih config set <pad> <waarde>     (bv. /ih config set rent.warning-days 3)
+#  en daarna wordt automatisch herladen.
+# ============================================================
+
+storage:
+  # SQLite bestand in de plugin map
+  file: data.db
+
+rent:
+  # Lengte van een huurperiode in dagen
+  period-days: 7
+  # Hoeveel periodes je maximaal vooruit kan betalen (/kamer verlengen)
+  max-prepaid-periods: 4
+  # Waarschuwingen voor de huur afloopt (d = dagen, h = uren, m = minuten)
+  warnings: [2d, 1d, 1h]
+  # Oude instelling, alleen gebruikt als 'warnings' leeg is
+  warning-days: 2
+  # Geld terug voor de resterende tijd bij opgeven
+  refund-on-leave: true
+  # Hoe vaak (seconden) huur/verloop gecontroleerd wordt
+  check-interval-seconds: 60
+  # Mag een speler met /kamer huren <id> huren zonder bij de deur/receptie te staan
+  allow-command-rent: false
+
+reception:
+  # Dagen dat spullen van een verlopen kamer bij de receptie bewaard blijven
+  hold-days: 7
+  # Mogen spelers de receptie ook via /kamer receptie openen (anders alleen via de NPC)
+  command-access: false
+
+teleport:
+  # Na het huren via de receptie naar de kamer teleporteren (naar de exit/ingang)
+  after-rent: false
+
+door:
+  # Hoe lang (seconden) een deur open blijft als de upgrade niets anders zegt
+  default-open-seconds: 3
+  # Seconden waarna een door mobs kapotgemaakte deur zichzelf herstelt
+  restore-broken-after-seconds: 30
+
+room:
+  name-max-length: 24
+  # Mag de kluis overal geopend worden met /kamer kluis (anders alleen in je eigen kamer)
+  storage-anywhere: false
+  # Mag de huurder zelf blokken bouwen/breken in zijn kamer (niet aangeraden, wordt gewist bij reset)
+  renter-can-build: false
+
+members:
+  # Hoeveel spelers een huurder maximaal aan zijn kamer kan toevoegen
+  max: 5
+  # Rol die iemand krijgt bij /kamer toevoegen <speler> zonder rol
+  default-role: bewoner
+  # Rollen = snelkeuzes voor rechten. Je kan rollen aanpassen, verwijderen of toevoegen.
+  # Rechten:
+  #   door     - de deur openen
+  #   storage  - de kluis gebruiken
+  #   interact - bedden, knoppen, hendels e.d. in de kamer gebruiken
+  #   furnish  - meubels plaatsen/verplaatsen/weghalen (alleen meubels die de huurder bezit)
+  #   manage   - leden toevoegen/aanpassen (geen andere beheerders), kamer hernoemen, huur verlengen
+  # Opgeven, upgrades en meubels kopen kan altijd alleen de huurder.
+  roles:
+    gast:
+      display: "<gray>Gast"
+      icon: OAK_DOOR
+      permissions: [door]
+    bewoner:
+      display: "<green>Bewoner"
+      icon: CHEST
+      permissions: [door, storage, interact]
+    beheerder:
+      display: "<gold>Kamer-beheerder"
+      icon: GOLDEN_HELMET
+      permissions: [door, storage, interact, furnish, manage]
+
+npc:
+  # Persoonlijke NPC in de kamer die verschijnt als de huurder binnenkomt
+  room-npc-enabled: true
+  room-npc-name: "<gold>Conciërge"
+  room-npc-skin: ""
+  # Seconden nadat de huurder de kamer verlaat dat de NPC verdwijnt
+  room-npc-despawn-seconds: 5
+  reception-name: "<aqua><bold>Receptie"
+  reception-skin: ""
+
+placement:
+  # Maximale afstand waarop je een meubel kan neerzetten
+  max-distance: 6
+
+furniture:
+  # Aantal inrichtings-slots zonder upgrade (1 slot = 1 categorie geplaatst)
+  base-slots: 4
+
+# Kluis-upgrades etc. Level 0 is de standaard (gratis). 'value' betekent per upgrade:
+#   kluis        -> aantal rijen per pagina (max 5, de onderste rij is navigatie)
+#   extra-kisten -> aantal pagina's
+#   deur         -> seconden dat de deur open blijft (+ anti-break)
+#   slots        -> aantal inrichtings-slots
+#   licht        -> lichtniveau (0-15) dat in de kamer wordt toegevoegd
+#   sfeer        -> aantal sfeer-effecten dat je kan kiezen
+upgrades:
+  # true = upgrades zijn van de speler en gaan mee naar een nieuwe kamer
+  # false = upgrades worden gereset als de huur stopt
+  follow-player: true
+  kluis:
+    display: "<yellow>Grotere kluis"
+    icon: CHEST
+    levels:
+      - { cost: 0, value: 3 }
+      - { cost: 2500, value: 4 }
+      - { cost: 6000, value: 5 }
+  extra-kisten:
+    display: "<yellow>Extra kisten"
+    icon: BARREL
+    levels:
+      - { cost: 0, value: 1 }
+      - { cost: 5000, value: 2 }
+      - { cost: 10000, value: 3 }
+      - { cost: 20000, value: 4 }
+  deur:
+    display: "<yellow>Sterkere deur"
+    icon: IRON_DOOR
+    levels:
+      - { cost: 0, value: 3 }
+      - { cost: 1500, value: 5 }
+      - { cost: 4000, value: 8, anti-break: true }
+  slots:
+    display: "<yellow>Meer inrichtings-slots"
+    icon: ITEM_FRAME
+    levels:
+      - { cost: 0, value: 4 }
+      - { cost: 3000, value: 6 }
+      - { cost: 7500, value: 8 }
+      - { cost: 15000, value: 10 }
+  licht:
+    display: "<yellow>Verlichting"
+    icon: LANTERN
+    levels:
+      - { cost: 0, value: 0 }
+      - { cost: 1000, value: 8 }
+      - { cost: 2500, value: 12 }
+      - { cost: 5000, value: 15 }
+  sfeer:
+    display: "<yellow>Sfeer"
+    icon: AMETHYST_CLUSTER
+    levels:
+      - { cost: 0, value: 0 }
+      - { cost: 2000, value: 2 }
+      - { cost: 5000, value: 4 }
+      - { cost: 10000, value: 6 }
+
+# Sfeer-effecten (particles). Met sfeer level N kan je de eerste N kiezen.
+atmosphere-effects:
+  - { id: vuurvliegjes, display: "<yellow>Vuurvliegjes", particle: WAX_ON, icon: GLOWSTONE_DUST }
+  - { id: noten, display: "<light_purple>Muzieknoten", particle: NOTE, icon: NOTE_BLOCK }
+  - { id: sneeuw, display: "<white>Sneeuw", particle: SNOWFLAKE, icon: SNOWBALL }
+  - { id: hartjes, display: "<red>Hartjes", particle: HEART, icon: RED_DYE }
+  - { id: sporen, display: "<green>Sporen", particle: SPORE_BLOSSOM_AIR, icon: SPORE_BLOSSOM }
+  - { id: magie, display: "<dark_purple>Magie", particle: ENCHANT, icon: ENCHANTING_TABLE }
+
+# Instellingen voor de WorldGuard-regio die per kamer wordt aangemaakt (optioneel)
+worldguard:
+  enabled: true
+  priority: 10
+  flags:
+    pvp: deny
+    mob-spawning: deny
+    tnt: deny
+    creeper-explosion: deny
+    fire-spread: deny

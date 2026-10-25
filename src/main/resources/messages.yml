@@ -1,0 +1,459 @@
+# InvasionHousing berichten (MiniMessage: https://docs.advntr.dev/minimessage/format.html)
+# Placeholders staan tussen <...>, bv. <room>, <price>, <left>.
+
+prefix: "<dark_gray>[<gold>Hotel</gold>]</dark_gray> "
+
+no-room: "<red>Je huurt op dit moment geen kamer."
+no-room-hint: "<gray>Je huurt nog geen kamer. Ga naar de <aqua>receptie</aqua> of klik op de deur van een vrije kamer."
+unknown-room: "<red>Die kamer bestaat niet."
+info: "<gold><room></gold> <gray>(<id>, <zone_mm><gray>)</gray> - betaald tot <white><until></white> (<yellow><left></yellow> over). Huur: <green><price></green> per <days> dagen."
+
+help:
+  - "<gold><bold>Hotel commando's"
+  - "<yellow>/kamer <gray>- open het menu van je kamer"
+  - "<yellow>/kamer info <gray>- hoe lang je nog huurt"
+  - "<yellow>/kamer verlengen <gray>- betaal een week vooruit (niet automatisch!)"
+  - "<yellow>/kamer inrichten <gray>- meubels plaatsen"
+  - "<yellow>/kamer kluis <gray>- open je kluis (in je kamer)"
+  - "<yellow>/kamer upgrades <gray>- upgrades kopen"
+  - "<yellow>/kamer sfeer <gray>- sfeer-effect kiezen"
+  - '<yellow>/kamer naam \<naam> <gray>- geef je kamer een naam'
+  - '<yellow>/kamer toevoegen \<speler> [rol] <gray>- iemand toegang geven (rol: gast, bewoner, beheerder)'
+  - '<yellow>/kamer rol \<speler> \<rol> <gray>- rol van een lid wijzigen'
+  - '<yellow>/kamer verwijderen \<speler> <gray>- toegang weer afpakken'
+  - "<yellow>/kamer leden <gray>- leden en hun rechten beheren"
+  - "<yellow>/kamer opgeven <gray>- kamer opzeggen (geld terug voor resterende dagen)"
+  - "<yellow>/kamer annuleer <gray>- stop met meubel plaatsen"
+
+rent:
+  taken: "<red>Deze kamer is al verhuurd."
+  already: "<red>Je huurt al <white><room></white>. Geef die eerst op met <yellow>/kamer opgeven</yellow>."
+  not-ready: "<red>Deze kamer is nog niet klaar voor verhuur."
+  no-money: "<red>Je hebt niet genoeg geld. Nodig: <white><price></white>."
+  success: "<green>Je huurt nu <white><room></white> voor <white><price></white> per <days> dagen! Klik op de deur om naar binnen te gaan."
+  layout-applied: "<gray>Je opgeslagen inrichting is toegepast: <white><placed>/<total></white> meubels geplaatst."
+  layout-missing: "<gold>Paste niet in deze kamer: <items_mm><gold>. Plaats ze opnieuw via <yellow>/kamer inrichten</yellow>."
+  use-door: "<red>Huren kan via de deur van de kamer of bij de receptie."
+
+extend:
+  max: "<red>Je kan maximaal <periods> periodes vooruit betalen."
+  success: "<green>Huur verlengd tot <white><until></white> (<left> over)."
+
+leave:
+  success: "<yellow>Je hebt <white><room></white> opgegeven. Je kreeg <green><refund></green> terug."
+
+evicted: "<red>Je bent uit je kamer gezet door een beheerder. Terugbetaald: <refund>. Je spullen liggen bij de receptie."
+
+renew:
+  expired: "<red>Je huur van <white><room></white> is verlopen. Je spullen liggen bij de receptie."
+  warning: "<gold>Je huur verloopt over <white><left></white>! Verleng op tijd met <yellow>/kamer verlengen</yellow> (<price>), anders raak je je kamer kwijt."
+
+join:
+  expiring: "<gold>Let op: je huur verloopt over <white><left></white>! Verleng met <yellow>/kamer verlengen</yellow> (<price>)."
+  parcels: "<aqua>Er liggen <white><count></white> pakket(ten) met spullen voor je klaar bij de receptie."
+
+reception:
+  parcel-created: "<aqua>De spullen uit je kluis zijn naar de receptie gebracht. Je hebt <white><days></white> dagen om ze op te halen."
+  claimed: "<green>Je hebt je spullen opgehaald."
+  claimed-partial: "<yellow>Je inventaris is vol; de rest blijft bij de receptie liggen."
+  go-to-npc: "<red>Ga naar de receptie-NPC."
+  parcel-expiring: "<gold>Je pakket bij de receptie wordt over <white><left></white> weggegooid! Haal het snel op."
+
+zone:
+  no-permission: "<red>Je mag niet huren in <zone_mm><red>. Daar heb je een hogere rang voor nodig."
+  furniture-category: "<red>Dit soort meubel is niet toegestaan in <zone_mm><red>."
+  furniture-tier: "<red>In <zone_mm> <red>mogen alleen meubels tot tier <white><tier></white>."
+  # Automatisch gemaakte voor- en nadelen per zone (receptie / huurmenu)
+  desc:
+    pro: "<green>+ <text>"
+    con: "<red>- <text>"
+    price: "Huurprijs <value>"
+    min-area: "Ruime kamers (minstens <value> m²)"
+    max-area: "Kleine kamers (max <value> m²)"
+    slots: "<value> inrichtings-slots"
+    rows: "<value> kluisrij(en)"
+    pages: "<value> kluispagina('s)"
+    members: "Max <value> leden"
+    tier: "Alleen meubels tot tier <value>"
+    categories: "Alleen: <value>"
+    door-safe: "Onbreekbare deur"
+    door-unsafe: "Zombies kunnen je deur slopen"
+    door-seconds: "<value>s deur open"
+    no-npc: "Geen conciërge"
+    refund: "Bij opgeven maar <value>% terug"
+    light: "Gratis verlichting"
+
+door:
+  occupied: "<red>Deze kamer is bezet."
+
+npc:
+  not-yours: "<gray>Ik help alleen de huurder van deze kamer."
+  member: "<gray>Welkom! Je hebt hier geen beheerrechten."
+
+members:
+  prompt: "<yellow>Typ in de chat de naam van de speler die je wil toevoegen, of <white>annuleer</white>."
+  unknown: "<red>Speler <white><player></white> is onbekend (moet minstens één keer online zijn geweest)."
+  unknown-role: "<red>Onbekende rol. Kies uit: <white><roles></white>."
+  role-usage: '<red>Gebruik: <yellow>/kamer rol \<speler> \<rol></yellow> <gray>(<roles>)'
+  self: "<red>Die heeft al toegang tot deze kamer."
+  already: "<yellow><player> heeft al toegang. Wijzig de rol met <white>/kamer rol</white>."
+  full: "<red>Deze kamer zit vol: maximaal <max> leden."
+  no-permission: "<red>Daar heb je in deze kamer geen rechten voor."
+  cant-edit: "<red>Je kan <white><player></white> niet aanpassen (alleen de huurder kan beheerders aanpassen)."
+  cant-grant-manage: "<red>Alleen de huurder kan iemand beheerrechten geven."
+  added: "<green><white><player></white> is toegevoegd als <role_mm><green>."
+  added-you: "<green><white><player></white> heeft je toegevoegd aan <white><room></white> als <role_mm><green>."
+  updated: "<green>Rechten van <white><player></white>: <role_mm>"
+  updated-you: "<yellow>Je rechten in <white><room></white> zijn nu: <role_mm>"
+  custom-role: "<light_purple>Aangepast <gray>(<perms>)"
+  removed: "<yellow><white><player></white> heeft geen toegang meer."
+  removed-you: "<yellow>Je hebt geen toegang meer tot <white><room></white>."
+  not-member: "<red><player> is geen lid van deze kamer."
+  room-ended: "<gray>De huur van <white><room></white> is gestopt; je hebt er geen toegang meer."
+
+# Namen en uitleg van de rechten (in de ledenmenu's)
+perm:
+  door:
+    short: "deur"
+    name: "<yellow>Deur openen"
+    desc: "Mag de deur van de kamer openen."
+  storage:
+    short: "kluis"
+    name: "<yellow>Kluis gebruiken"
+    desc: "Mag spullen in en uit de kluis halen."
+  interact:
+    short: "gebruiken"
+    name: "<yellow>Dingen gebruiken"
+    desc: "Mag bedden, knoppen en hendels in de kamer gebruiken."
+  furnish:
+    short: "inrichten"
+    name: "<yellow>Inrichten"
+    desc: "Mag meubels van de huurder plaatsen, verplaatsen en weghalen."
+  manage:
+    short: "beheren"
+    name: "<gold>Kamer beheren"
+    desc: "Mag leden toevoegen/aanpassen, de kamer hernoemen en de huur verlengen."
+
+enter:
+  title: "<gold><room>"
+  subtitle: "<gray>Nog <white><left></white> huur"
+
+name:
+  prompt: "<yellow>Typ de nieuwe naam van je kamer in de chat (max <max> tekens), of <white>annuleer</white>."
+  invalid: "<red>Ongeldige naam (1-<max> tekens)."
+  success: "<green>Je kamer heet nu <white><room></white>."
+
+prompt:
+  cancelled: "<gray>Geannuleerd."
+
+storage:
+  not-yours: "<red>Dit is niet jouw kluis."
+  must-be-inside: "<red>Je kluis kan je alleen in je kamer openen."
+  not-rented: "<red>Deze kamer is niet verhuurd."
+  in-use: "<red>Deze kluis is al geopend."
+  decorative: "<gray>Dit is decoratie. Gebruik je <yellow>kluis</yellow> om spullen op te bergen."
+
+protect:
+  no-build: "<red>Je kan hier niet bouwen. Richt je kamer in via <yellow>/kamer inrichten</yellow>."
+
+upgrade:
+  max: "<yellow>Deze upgrade is al maximaal."
+  success: "<green><upgrade_mm> <green>is nu level <white><level></white>!"
+  describe:
+    kluis: "<value> rijen"
+    extra-kisten: "<value> pagina's"
+    deur: "<value>s open<antibreak>"
+    antibreak: " + onbreekbaar"
+    slots: "<value> slots"
+    licht: "lichtniveau <value>"
+    sfeer: "<value> effecten"
+
+atmosphere:
+  locked: "<red>Koop eerst een hogere <yellow>Sfeer</yellow> upgrade."
+
+furniture:
+  bought: "<green>Gekocht: <item_mm><green>! Je kan het nu plaatsen."
+  not-buyable: "<red>Dit meubel kan je niet kopen."
+  owner-buys: "<red>Alleen de huurder kan meubels kopen."
+  removed: "<yellow><item_mm> <yellow>is weggehaald."
+  removed-category: "<yellow>Meubel weggehaald."
+
+place:
+  start: "<green>Plaatsen: <item_mm><green>. <gray>Kijk waar het moet komen. <white>Linkerklik</white> = draaien, <white>rechterklik</white> = plaatsen, <white>F</white> = annuleren."
+  start-preview: "<aqua>Bekijken: <item_mm><aqua>. <gray>Zet het neer om te zien hoe het staat; met <white>rechterklik</white> kan je het kopen en meteen plaatsen."
+  title: "<green><item_mm>"
+  title-preview: "<aqua>Voorbeeld: <item_mm>"
+  subtitle: "<gray>Linkerklik draaien • Rechterklik plaatsen • F stoppen"
+  must-be-inside: "<red>Ga eerst in je kamer staan."
+  no-schematic: "<red>Dit meubel heeft geen geldige schematic. Meld dit bij een beheerder."
+  cancelled: "<gray>Plaatsen geannuleerd."
+  done: "<green><item_mm> <green>geplaatst!"
+  look-at-block: "<red>Kijk naar een blok in je kamer."
+  bar-look: "<gray>Kijk naar een plek in je kamer"
+  bar-ok: "<green>✔ Past! <gray>Rechterklik = plaatsen | Linkerklik = draaien | F = stop"
+  bar-ok-preview: "<aqua>✔ Past! <gray>Rechterklik = kopen & plaatsen | Linkerklik = draaien | F = stop"
+  bar-out: "<red>✘ Buiten je kamer <gray>| Linkerklik = draaien"
+  bar-overlap: "<red>✘ Overlapt met een ander meubel"
+  bar-blocked: "<red>✘ Er staat iets in de weg"
+  bar-slots: "<red>✘ Geen vrije inrichtings-slots meer"
+  bar-schematic: "<red>✘ Schematic ontbreekt"
+  bar-zone: "<red>✘ Niet toegestaan in deze zone"
+  fail-out: "<red>Dat past niet binnen je kamer."
+  fail-overlap: "<red>Dat overlapt met een ander meubel."
+  fail-blocked: "<red>Er staat iets in de weg (muur, deur, kluis of NPC)."
+  fail-slots: "<red>Je hebt geen vrije inrichtings-slots meer. Koop de upgrade <yellow>Meer inrichtings-slots</yellow>."
+  fail-schematic: "<red>Dit meubel heeft geen geldige schematic."
+  fail-zone: "<red>Dit meubel is niet toegestaan in de zone van deze kamer."
+
+gui:
+  back: "<gray>« Terug"
+  close: "<red>Sluiten"
+  prev-page: "<gray>« Vorige"
+  next-page: "<gray>Volgende »"
+  confirm:
+    title: "Weet je het zeker?"
+    # let op: gebruik geen keys als yes/no/on/off, YAML leest die als true/false
+    confirm: "<green><bold>Bevestigen"
+    cancel: "<red><bold>Annuleren"
+  rent:
+    name: "<gold><room> huren"
+    lore:
+      - "<gray>Zone: <zone_mm>"
+      - "<gray>Prijs: <green><price></green> per <days> dagen"
+      - "<gray>Grootte: <white><size></white>"
+      - ""
+      - "<gray>Verleng elke week op tijd met"
+      - "<yellow>/kamer verlengen<gray>, anders verloopt hij."
+      - ""
+  leave:
+    name: "<red><room> opgeven"
+    lore:
+      - "<gray>Je krijgt <green><refund></green> terug."
+      - "<gray>Spullen in je kluis gaan naar de receptie"
+      - "<gray>(<days> dagen ophalen)."
+      - "<gray>Je meubels en upgrades blijven van jou."
+  main:
+    title: "<room>"
+    info:
+      name: "<gold><room>"
+      lore:
+        - "<gray>Kamer: <white><id>"
+        - "<gray>Zone: <zone_mm>"
+        - "<gray>Huur: <green><price></green> / <days> dagen"
+        - "<gray>Betaald tot: <white><until>"
+        - "<gray>Nog: <yellow><left>"
+      member-lore:
+        - "<gray>Huurder: <white><owner>"
+        - "<gray>Jouw rol: <role_mm>"
+        - "<gray>Betaald tot: <white><until>"
+        - "<gray>Nog: <yellow><left>"
+    extend:
+      name: "<green>Huur verlengen"
+      lore:
+        - "<gray>Betaal <green><price></green> voor"
+        - "<gray>nog <days> dagen extra."
+    furnish:
+      name: "<aqua>Inrichten"
+      lore:
+        - "<gray>Plaats je meubels."
+        - "<gray>Slots: <white><used>/<slots>"
+    storage:
+      name: "<yellow>Kluis"
+      lore:
+        - "<gray><rows> rijen, <pages> pagina('s)"
+    upgrades:
+      name: "<light_purple>Upgrades"
+      lore:
+        - "<gray>Grotere kluis, sterkere deur,"
+        - "<gray>meer slots, licht en sfeer."
+    atmosphere:
+      name: "<dark_purple>Sfeer"
+      lore:
+        - "<gray>Kies een sfeer-effect."
+    members:
+      name: "<aqua>Leden"
+      lore:
+        - "<gray>Geef anderen toegang met eigen rechten."
+        - "<gray>Leden: <white><count>/<max>"
+    rename:
+      name: "<white>Naam wijzigen"
+      lore:
+        - "<gray>Huidig: <white><room>"
+    leave:
+      name: "<red>Kamer opgeven"
+      lore:
+        - "<gray>Je krijgt <green><refund></green> terug."
+  furniture:
+    title: "Inrichten"
+    cat-empty:
+      - "<gray>Leeg"
+      - "<dark_gray><count> varianten"
+      - ""
+      - "<yellow>Klik om te kiezen"
+    cat-missing:
+      - "<gold>Niet geplaatst: <item_mm>"
+      - "<dark_gray><count> varianten"
+      - ""
+      - "<yellow>Klik om opnieuw te plaatsen"
+    cat-placed:
+      - "<gray>Geplaatst: <item_mm>"
+      - "<dark_gray><count> varianten"
+      - ""
+      - "<yellow>Klik om te wijzigen"
+    slots:
+      name: "<aqua>Inrichtings-slots"
+      lore:
+        - "<gray>In gebruik: <white><used>/<slots>"
+        - "<gray>Per categorie 1 meubel."
+    confirm-lore:
+      - "<gray>Kopen voor <green><price>"
+      - "<gray>Je houdt het, ook bij verhuizen."
+  variant:
+    title: "<category_mm>"
+    empty: "<red>Nog geen meubels in deze categorie"
+    remove: "<red>Huidig meubel weghalen"
+    lore-placed:
+      - ""
+      - "<green>✔ Geplaatst"
+      - "<yellow>Linkerklik: verplaatsen"
+      - "<red>Rechterklik: weghalen"
+    lore-owned:
+      - ""
+      - "<green>✔ In bezit <gray>(tier <tier>)"
+      - "<yellow>Klik om te plaatsen"
+    lore-buy:
+      - ""
+      - "<gray>Prijs: <green><price></green> <gray>(tier <tier>)"
+      - "<yellow>Klik om te kopen"
+      - "<aqua>Shift-klik om eerst te bekijken in je kamer"
+    lore-zone:
+      - ""
+      - "<red>✘ Niet toegestaan in <zone_mm>"
+    lore-locked:
+      - ""
+      - "<red>✘ Vergrendeld"
+      - "<gray>Te verkrijgen via rang of event."
+  upgrade:
+    title: "Upgrades"
+    lore:
+      - "<gray>Level: <white><level>/<max>"
+      - "<gray>Nu: <white><now>"
+      - "<gray>Volgende: <green><next>"
+      - ""
+      - "<yellow>Klik: upgraden voor <green><price>"
+    lore-max:
+      - "<gray>Level: <white><level>/<max>"
+      - "<gray>Nu: <white><now>"
+      - ""
+      - "<green>✔ Maximaal"
+    confirm-lore:
+      - "<gray>Upgrade naar level <white><level>"
+      - "<gray>Prijs: <green><price>"
+  atmosphere:
+    title: "Sfeer"
+    lore-active:
+      - "<green>✔ Actief"
+      - "<yellow>Klik om uit te zetten"
+    lore-open:
+      - "<yellow>Klik om te activeren"
+    lore-locked:
+      - "<red>✘ Vergrendeld (Sfeer upgrade)"
+  storage:
+    title: "Kluis <page>/<pages>"
+    prev: "<gray>« Vorige pagina"
+    next: "<gray>Volgende pagina »"
+    info: "<yellow>Kluis"
+    info-lore:
+      - "<gray>Pagina <white><page>/<pages>"
+      - "<gray>Meer ruimte? Koop een upgrade!"
+  reception:
+    title: "Receptie"
+    no-parcels: "<gray>Er liggen geen spullen voor je klaar"
+    parcel:
+      name: "<aqua>Pakket uit <room>"
+      lore:
+        - "<gray><items> items"
+        - "<gray>Nog <yellow><left></yellow> om op te halen"
+        - ""
+        - "<yellow>Klik om op te halen"
+    rooms:
+      name: "<gold>Kamer huren"
+      lore:
+        - "<gray><free> kamer(s) vrij"
+    own:
+      name: "<green>Mijn kamer: <room>"
+      lore:
+        - "<gray>Nog <yellow><left></yellow> huur"
+        - "<yellow>Klik om te beheren"
+  members:
+    title: "Leden van de kamer"
+    member:
+      name: "<aqua><player>"
+      lore:
+        - "<gray>Rol: <role_mm>"
+        - ""
+      click: "<yellow>Klik om rechten te wijzigen"
+      locked: "<red>Alleen de huurder kan dit lid aanpassen"
+    perm-on: "<green>✔ <perm>"
+    perm-off: "<dark_gray>✘ <perm>"
+    remove-confirm: "<red><player> verwijderen"
+    empty: "<gray>Nog niemand toegevoegd"
+    empty-lore:
+      - "<gray>Geef anderen toegang met"
+      - "<gray>precies de rechten die jij kiest."
+    add:
+      name: "<green>Speler toevoegen"
+      lore:
+        - "<gray>Leden: <white><count>/<max>"
+        - "<gray>Start als: <role_mm>"
+        - "<yellow>Klik en typ de naam in de chat"
+    full: "<red>Maximaal aantal leden bereikt"
+  member-edit:
+    title: "Rechten: <player>"
+    remove: "<red>Toegang afpakken"
+    role:
+      - "<gray>Rechten: <white><perms_mm>"
+      - ""
+      - "<yellow>Klik om deze rol te geven"
+    role-active:
+      - "<gray>Rechten: <white><perms_mm>"
+      - ""
+      - "<green>✔ Huidige rol"
+    role-locked:
+      - "<gray>Rechten: <white><perms_mm>"
+      - ""
+      - "<red>Alleen de huurder kan deze rol geven"
+    perm-on:
+      - "<gray><desc_mm>"
+      - ""
+      - "<green>✔ Aan <gray>- klik om uit te zetten"
+    perm-off:
+      - "<gray><desc_mm>"
+      - ""
+      - "<dark_gray>✘ Uit <gray>- klik om aan te zetten"
+    perm-locked:
+      - "<gray><desc_mm>"
+      - ""
+      - "<red>Alleen de huurder kan dit geven"
+  zones:
+    title: "Kies een zone"
+    stats:
+      - "<gray>Vrij: <white><free>/<total></white> kamers"
+      - "<gray>Vanaf: <green><from></green> / <days> dagen"
+      - ""
+    click:
+      - "<yellow>Klik om de kamers te bekijken"
+    full:
+      - "<red>Alles is verhuurd"
+    locked:
+      - "<red>✘ Je hebt hier geen toegang"
+  rooms:
+    title: "Vrije kamers: <zone_mm>"
+    none: "<red>Er zijn geen vrije kamers"
+    room:
+      name: "<gold><room>"
+      lore:
+        - "<gray>Prijs: <green><price></green> / <days> dagen"
+        - "<gray>Grootte: <white><size>"
+        - ""
+        - "<yellow>Klik om te huren"
